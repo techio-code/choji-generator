@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>弔辞・お悔やみ文ジェネレーター | 無料で弔辞・挨拶文を作成</title>
+  <meta name="description" content="弔辞・お悔やみメッセージ・喪主挨拶を無料で作成できるツールです。故人への思いを丁寧な文章にまとめます。">
+  <meta property="og:title" content="弔辞・お悔やみ文ジェネレーター">
+  <meta property="og:description" content="弔辞・お悔やみメッセージ・喪主挨拶を無料で作成できるツール。テンプレートから簡単に作成。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://techio-code.github.io/choji-generator/">
+  <meta property="og:image" content="https://techio-code.github.io/choji-generator/ogp.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="site-title">弔辞・お悔やみ文ジェネレーター</h1>
+      <p class="site-subtitle">大切な方への言葉を、丁寧な文章にまとめます</p>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- タブナビゲーション -->
+    <nav class="tab-nav" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-choji" data-tab="choji">
+        <span class="tab-icon">&#10052;</span>
+        弔辞
+        <span class="tab-desc">告別式・葬儀</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-okuyami" data-tab="okuyami">
+        <span class="tab-icon">&#9774;</span>
+        お悔やみメッセージ
+        <span class="tab-desc">LINE・カード向け</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-moshu" data-tab="moshu">
+        <span class="tab-icon">&#9825;</span>
+        喪主挨拶
+        <span class="tab-desc">会食・精進落とし</span>
+      </button>
+    </nav>
+
+    <div class="content-wrapper">
+
+      <!-- 入力フォーム -->
+      <section class="form-section" aria-label="入力フォーム">
+        <h2 class="section-title">情報を入力してください</h2>
+
+        <div class="form-group">
+          <label class="form-label" for="deceased-name">
+            故人のお名前 <span class="required">必須</span>
+          </label>
+          <input
+            type="text"
+            id="deceased-name"
+            class="form-input"
+            placeholder="例：山田 太郎"
+            maxlength="30"
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="relationship">
+            故人との関係 <span class="required">必須</span>
+          </label>
+          <input
+            type="text"
+            id="relationship"
+            class="form-input"
+            placeholder="例：父、祖母、上司、親友、恩師"
+            maxlength="20"
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="my-name">
+            あなたのお名前 <span class="required">必須</span>
+          </label>
+          <input
+            type="text"
+            id="my-name"
+            class="form-input"
+            placeholder="例：鈴木 花子"
+            maxlength="30"
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="episode">
+            思い出・エピソード <span class="optional">任意</span>
+          </label>
+          <textarea
+            id="episode"
+            class="form-textarea"
+            placeholder="例：いつも温かく見守ってくださいました。趣味の釣りの話をよく聞かせてくださり…"
+            rows="4"
+            maxlength="200"
+          ></textarea>
+          <span class="char-count" id="episode-count">0 / 200文字</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">文体</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="style" value="formal" checked>
+              <span class="radio-custom"></span>
+              丁寧（正式）
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="style" value="simple">
+              <span class="radio-custom"></span>
+              やや簡潔
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group" id="pattern-group">
+          <label class="form-label">文章パターン</label>
+          <div class="pattern-buttons" id="pattern-buttons">
+            <!-- JavaScriptで動的生成 -->
+          </div>
+        </div>
+
+        <button class="generate-btn" id="generate-btn">
+          文章を生成する
+        </button>
+      </section>
+
+      <!-- 出力エリア -->
+      <section class="output-section" aria-label="生成された文章" id="output-section">
+        <div class="output-header">
+          <h2 class="section-title">生成された文章</h2>
+          <div class="output-meta">
+            <span class="char-display" id="output-char-count"></span>
+            <button class="copy-btn" id="copy-btn" aria-label="文章をコピー">
+              コピー
+            </button>
+          </div>
+        </div>
+        <div class="output-box" id="output-box">
+          <p class="output-placeholder">左の入力フォームに情報を入力して「文章を生成する」ボタンを押してください。</p>
+        </div>
+        <div class="copy-notice" id="copy-notice" aria-live="polite"></div>
+
+        <div class="usage-note">
+          <h3 class="usage-title">ご利用にあたって</h3>
+          <ul class="usage-list">
+            <li>生成された文章はそのままご利用いただけますが、必要に応じてご自身の言葉に修正してください。</li>
+            <li>弔辞は印刷して持参するか、奉書紙（ほうしょし）に縦書きで書くのが正式です。</li>
+            <li>読み上げる際は、ゆっくり・はっきりと読み上げましょう。</li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-text">チームてちお株式会社 | <a href="https://techio-code.github.io/techio-portfolio/" class="footer-link" target="_blank" rel="noopener">ポートフォリオ</a></p>
+      <p class="footer-copy">&copy; 2026 techio-code. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
